@@ -73,9 +73,15 @@ public class MainActivity extends Activity {
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
+        // Forzar comportamiento de navegador de escritorio.
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(false);
+        settings.setLoadWithOverviewMode(true);
         settings.setTextZoom(100);
+        settings.setUserAgentString(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
+                "AppleWebKit/537.36 (KHTML, like Gecko) " +
+                "Chrome/60.0.3112.116 Safari/537.36"
+        );
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
@@ -144,6 +150,9 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+
+                forceDesktopViewport(view);
+
                 if (Build.VERSION.SDK_INT >= 21) {
                     CookieManager.getInstance().flush();
                 }
@@ -165,6 +174,30 @@ public class MainActivity extends Activity {
     private void loadSigebo() {
         if (webView != null) {
             webView.loadUrl(START_URL);
+        }
+    }
+
+    private void forceDesktopViewport(WebView view) {
+        if (view == null) return;
+
+        String js =
+                "(function(){" +
+                "try{" +
+                "var targetWidth=1280;" +
+                "var currentWidth=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0,1);" +
+                "var scale=Math.min(1,currentWidth/targetWidth);" +
+                "var meta=document.querySelector('meta[name=viewport]');" +
+                "if(!meta){meta=document.createElement('meta');meta.name='viewport';document.head.appendChild(meta);}" +
+                "meta.setAttribute('content','width='+targetWidth+', initial-scale='+scale+', maximum-scale='+scale+', user-scalable=no');" +
+                "document.documentElement.style.minWidth=targetWidth+'px';" +
+                "if(document.body){document.body.style.minWidth=targetWidth+'px';}" +
+                "}catch(e){}" +
+                "})();";
+
+        if (Build.VERSION.SDK_INT >= 19) {
+            view.evaluateJavascript(js, null);
+        } else {
+            view.loadUrl("javascript:" + js);
         }
     }
 
