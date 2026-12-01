@@ -7,6 +7,8 @@ import android.net.Uri;
 import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
+import android.content.res.Configuration;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,6 +36,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        forceDesktopDensity();
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
@@ -77,6 +81,8 @@ public class MainActivity extends Activity {
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
         settings.setTextZoom(100);
+        settings.setLayoutAlgorithm(WebSettings.LayoutAlgorithm.NORMAL);
+        webView.setInitialScale(100);
         settings.setUserAgentString(
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
                 "AppleWebKit/537.36 (KHTML, like Gecko) " +
@@ -177,13 +183,38 @@ public class MainActivity extends Activity {
         }
     }
 
+    @SuppressWarnings("deprecation")
+    private void forceDesktopDensity() {
+        try {
+            DisplayMetrics realMetrics = new DisplayMetrics();
+            getWindowManager().getDefaultDisplay().getRealMetrics(realMetrics);
+
+            int physicalWidth = Math.max(realMetrics.widthPixels, realMetrics.heightPixels);
+            int physicalHeight = Math.min(realMetrics.widthPixels, realMetrics.heightPixels);
+
+            DisplayMetrics metrics = getResources().getDisplayMetrics();
+            metrics.density = 1.0f;
+            metrics.scaledDensity = 1.0f;
+            metrics.densityDpi = DisplayMetrics.DENSITY_MEDIUM;
+
+            Configuration configuration = new Configuration(getResources().getConfiguration());
+            configuration.densityDpi = DisplayMetrics.DENSITY_MEDIUM;
+            configuration.screenWidthDp = physicalWidth;
+            configuration.screenHeightDp = physicalHeight;
+            configuration.smallestScreenWidthDp = physicalHeight;
+
+            getResources().updateConfiguration(configuration, metrics);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void forceDesktopViewport(WebView view) {
         if (view == null) return;
 
         String js =
                 "(function(){" +
                 "try{" +
-                "var targetWidth=1280;" +
+                "var targetWidth=1440;" +
                 "var currentWidth=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0,1);" +
                 "var scale=Math.min(1,currentWidth/targetWidth);" +
                 "var meta=document.querySelector('meta[name=viewport]');" +
