@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>SIGEBO - Monitoreo Offline</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dfe6e2;font-family:Arial,Helvetica,sans-serif;color:#1f2933;-webkit-user-select:none;user-select:none}button,select{font-family:inherit}.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#f4f6f5;transform-origin:0 0;overflow:hidden}.sidebar{position:absolute;left:0;top:0;width:258px;height:1080px;background:#0d2e22;color:#fff}.brand{height:170px;padding:28px 24px 18px;border-bottom:1px solid rgba(255,255,255,.10)}.mark{width:70px;height:70px;border:3px solid #5dd39e;border-radius:50%;position:relative;float:left;margin-right:14px}.mark:before,.mark:after{content:"";position:absolute;background:#5dd39e}.mark:before{width:3px;height:42px;left:31px;top:12px;transform:rotate(20deg)}.mark:after{width:36px;height:3px;left:15px;top:31px;transform:rotate(-18deg)}.brand-title{font-size:30px;font-weight:800;letter-spacing:1px;padding-top:8px}.brand-sub{font-size:12px;line-height:1.35;color:#bad5c8;margin-top:5px}.nav{padding:22px 14px}.navitem{height:58px;margin-bottom:9px;border-radius:10px;padding:0 16px;display:flex;align-items:center;color:#cce0d6;font-size:16px}.navitem.active{background:#174b39;color:#fff;border-left:4px solid #5dd39e;padding-left:12px}.navico{display:inline-block;width:28px;font-size:20px}.sidebar-bottom{position:absolute;left:18px;right:18px;bottom:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10);font-size:12px;color:#8fb3a2;line-height:1.5}.main{position:absolute;left:258px;top:0;width:1662px;height:1080px}.topbar{height:76px;background:#fff;border-bottom:1px solid #dfe5e2;padding:0 28px;display:flex;align-items:center}.top-title{font-size:22px;font-weight:700}.top-sub{font-size:13px;color:#6d7a74;margin-left:14px}.offline{margin-left:auto;padding:9px 14px;border-radius:18px;background:#e9f7f0;color:#17714d;font-size:13px;font-weight:700}.content{padding:20px 24px 22px;height:1004px;overflow:hidden}.filters{height:66px;background:#fff;border:1px solid #dce3df;border-radius:12px;display:flex;align-items:center;padding:0 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}.filterlabel{font-size:13px;color:#66756e;margin-right:8px}.filters select{height:38px;border:1px solid #cfd9d4;border-radius:8px;background:#fff;padding:0 30px 0 11px;font-size:14px;color:#25332d;margin-right:18px;outline:none}.filters button{height:38px;border:0;border-radius:8px;background:#176b4d;color:#fff;padding:0 20px;font-size:14px;font-weight:700}.updated{margin-left:auto;font-size:12px;color:#7a8781}.kpis{height:122px;display:flex;margin-bottom:14px}.kpi{height:122px;background:#fff;border:1px solid #dce3df;border-radius:12px;margin-right:12px;padding:16px 17px;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.03);flex:1}.kpi:last-child{margin-right:0}.kpi-label{font-size:13px;color:#68766f;line-height:1.25;height:30px}.kpi-value{font-size:31px;font-weight:800;color:#17241f;margin-top:7px;white-space:nowrap}.kpi-note{font-size:11px;color:#8a9690;margin-top:4px}.kpi-icon{position:absolute;right:15px;top:16px;width:30px;height:30px;border-radius:8px;background:#eaf5ef;color:#1a7352;text-align:center;line-height:30px;font-weight:700}.row{display:flex;margin-bottom:14px}.panel{background:#fff;border:1px solid #dce3df;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.03);overflow:hidden}.panelhead{height:58px;padding:13px 16px 0;border-bottom:1px solid #edf0ee}.paneltitle{font-size:15px;font-weight:700}.panelsub{font-size:11px;color:#7d8983;margin-top:4px}.mid{height:307px}.cupos{width:630px;margin-right:14px}.productos{width:420px;margin-right:14px}.categorias{flex:1}.panelbody{padding:14px 16px}.progrow{margin-bottom:12px}.progline{display:flex;font-size:12px;margin-bottom:5px}.progline strong{font-weight:600}.pct{margin-left:auto;color:#68766f}.track{height:10px;background:#edf1ef;border-radius:7px;overflow:hidden}.bar{height:10px;border-radius:7px;background:#2e9b70}.bar.warn{background:#e3a02b}.bar.danger{background:#d75d54}.legend{font-size:10px;color:#81908a;margin-top:3px}.rankrow{height:39px;border-bottom:1px solid #eff2f0;display:flex;align-items:center;font-size:12px}.rankrow:last-child{border-bottom:0}.ranknum{width:25px;height:25px;border-radius:13px;background:#edf5f1;color:#217354;text-align:center;line-height:25px;font-weight:700;margin-right:9px}.rankname{flex:1}.rankvalue{font-weight:700;color:#34463e}.catrow{margin-bottom:11px}.cathead{display:flex;font-size:12px;margin-bottom:4px}.catcount{margin-left:auto;font-weight:700}.catbar{height:8px;background:#eef2f0;border-radius:5px}.catfill{height:8px;border-radius:5px;background:#4a9e7d}.bottom{height:381px;margin-bottom:0}.map{width:690px;margin-right:14px}.recaud{width:470px;margin-right:14px}.evol{flex:1}.mapbody{display:flex;height:322px;padding:10px 14px}.mapwrap{width:380px;height:300px;position:relative;background:#f7faf8;border-radius:10px;border:1px solid #e6ece8}.province{position:absolute;left:40px;top:16px;width:275px;height:270px}.deptlist{flex:1;padding:10px 0 0 18px}.depttitle{font-size:12px;font-weight:700;margin-bottom:10px}.deptrow{font-size:11px;height:45px}.deptname{display:flex}.deptname span:last-child{margin-left:auto;font-weight:700}.depttrack{height:6px;background:#edf1ef;border-radius:4px;margin-top:5px}.deptfill{height:6px;border-radius:4px;background:#3c8d6b}.recarow{margin-bottom:15px}.recahead{display:flex;font-size:12px;margin-bottom:5px}.recaval{margin-left:auto;font-weight:700}.recatrack{height:11px;background:#edf1ef;border-radius:7px}.recafill{height:11px;border-radius:7px}.ospif{background:#338ced}.apif{background:#8a65d1}.fosif{background:#f0a229}.dgbyf{background:#00a874}.totalbox{margin-top:22px;padding:12px;background:#f4f8f6;border-radius:9px}.totalbox .t1{font-size:11px;color:#6e7d76}.totalbox .t2{font-size:24px;font-weight:800;margin-top:3px}.chart{height:165px;margin-top:5px;border-bottom:1px solid #dce3df;border-left:1px solid #dce3df;position:relative}.chart svg{position:absolute;left:0;top:0;width:100%;height:100%}.months{display:flex;font-size:9px;color:#7d8983;margin-left:2px;margin-top:4px}.months span{flex:1;text-align:center}.summary{margin-top:13px}.sumrow{height:38px;display:flex;align-items:center;border-top:1px solid #eff2f0;font-size:11px}.sumrow:first-child{border-top:0}.sumlabel{flex:1}.sumval{font-weight:700}.badge{display:inline-block;padding:4px 7px;border-radius:10px;background:#e9f7f0;color:#17714d;font-size:9px;font-weight:700;margin-left:6px}.tiny{font-size:10px;color:#85918b}.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="stage" class="stage">
+  <aside class="sidebar">
+    <div class="brand"><div class="mark"></div><div class="brand-title">SIGEBO</div><div class="brand-sub">Sistema de Gestión de Bosque y Fauna</div></div>
+    <div class="nav">
+      <div class="navitem active"><span class="navico">▦</span>Monitoreo de Datos</div>
+      <div class="navitem"><span class="navico">▤</span>Guías forestales</div>
+      <div class="navitem"><span class="navico">◉</span>Cupos</div>
+      <div class="navitem"><span class="navico">⌁</span>Fiscalización</div>
+      <div class="navitem"><span class="navico">$</span>Recaudación</div>
+    </div>
+    <div class="sidebar-bottom">Dirección General de Bosques y Fauna<br>Ministerio de Producción<br><strong>Gobierno de Santiago del Estero</strong></div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><div class="top-title">Monitoreo de Datos</div><div class="top-sub">Panel ejecutivo de estadísticas forestales</div><div class="offline">● MODO DEMO OFFLINE</div></div>
+    <div class="content">
+      <div class="filters">
+        <span class="filterlabel">Período</span><select id="period"><option value="anual">Año 2026</option><option value="90">Últimos 90 días</option><option value="30">Últimos 30 días</option></select>
+        <span class="filterlabel">Departamento</span><select id="department"><option>Toda la provincia</option><option>Atamisqui</option><option>Banda</option><option>Jiménez</option><option>Capital</option></select>
+        <span class="filterlabel">Producto</span><select id="product"><option>Todos los productos</option><option>Carbón</option><option>Quebracho Colorado</option><option>Leña Muerta</option></select>
+        <button id="apply">APLICAR</button><span id="updated" class="updated">Datos demostrativos · sin conexión a Internet</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-icon">G</div><div class="kpi-label">Guías emitidas del período</div><div id="k1" class="kpi-value">494</div><div class="kpi-note">Volumen de actividad</div></div>
+        <div class="kpi"><div class="kpi-icon">F</div><div class="kpi-label">Fiscalización en Ruta</div><div id="k2" class="kpi-value">492</div><div class="kpi-note">Guías con al menos un control</div></div>
+        <div class="kpi"><div class="kpi-icon">$</div><div class="kpi-label">Monto liquidado</div><div id="k3" class="kpi-value">$ 46,98 M</div><div class="kpi-note">Monto declarado en guías</div></div>
+        <div class="kpi"><div class="kpi-icon">T</div><div class="kpi-label">Volumen movilizado</div><div id="k4" class="kpi-value">14.760,38 TN</div><div class="kpi-note">Total en guías del período</div></div>
+        <div class="kpi"><div class="kpi-icon">!</div><div class="kpi-label">Cupos en riesgo</div><div id="k5" class="kpi-value">2</div><div class="kpi-note">Consumo superior al 80%</div></div>
+      </div>
+      <div class="row mid">
+        <section class="panel cupos"><div class="panelhead"><div class="paneltitle">Cupos por producto — asignado vs consumido</div><div class="panelsub">Vista prioritaria para control técnico. Anticipa agotamiento por producto.</div></div><div class="panelbody">
+          <div class="progrow"><div class="progline"><strong>Leña Muerta · Banda</strong><span class="pct">88%</span></div><div class="track"><div class="bar danger" style="width:88%"></div></div><div class="legend">1.058 TN consumidas de 1.200 TN asignadas</div></div>
+          <div class="progrow"><div class="progline"><strong>Leña Muerta · Jiménez</strong><span class="pct">82%</span></div><div class="track"><div class="bar danger" style="width:82%"></div></div><div class="legend">982 TN consumidas de 1.200 TN asignadas</div></div>
+          <div class="progrow"><div class="progline"><strong>Leña Mezcla</strong><span class="pct">67%</span></div><div class="track"><div class="bar warn" style="width:67%"></div></div></div>
+          <div class="progrow"><div class="progline"><strong>Rollo de Quebracho Colorado</strong><span class="pct">54%</span></div><div class="track"><div class="bar" style="width:54%"></div></div></div>
+          <div class="progrow"><div class="progline"><strong>Rollo de Quebracho Blanco</strong><span class="pct">41%</span></div><div class="track"><div class="bar" style="width:41%"></div></div></div>
+        </div></section>
+        <section class="panel productos"><div class="panelhead"><div class="paneltitle">Top 5 productos</div><div class="panelsub">Ranking por volumen total.</div></div><div class="panelbody">
+          <div class="rankrow"><span class="ranknum">1</span><span class="rankname">Carbón</span><span class="rankvalue">7.845 TN</span></div>
+          <div class="rankrow"><span class="ranknum">2</span><span class="rankname">Rollo del Itín</span><span class="rankvalue">1.331 TN</span></div>
+          <div class="rankrow"><span class="ranknum">3</span><span class="rankname">Quebracho Colorado</span><span class="rankvalue">1.262 TN</span></div>
+          <div class="rankrow"><span class="ranknum">4</span><span class="rankname">Fuste de Vinal</span><span class="rankvalue">1.184 TN</span></div>
+          <div class="rankrow"><span class="ranknum">5</span><span class="rankname">Quebracho Blanco</span><span class="rankvalue">1.132 TN</span></div>
+        </div></section>
+        <section class="panel categorias"><div class="panelhead"><div class="paneltitle">Categorías de productor</div><div class="panelsub">Distribución de guías emitidas.</div></div><div class="panelbody">
+          <div class="catrow"><div class="cathead"><span>Productor Forestal / Comerciante</span><span class="catcount">213</span></div><div class="catbar"><div class="catfill" style="width:100%"></div></div></div>
+          <div class="catrow"><div class="cathead"><span>Productor Forestal</span><span class="catcount">167</span></div><div class="catbar"><div class="catfill" style="width:78%"></div></div></div>
+          <div class="catrow"><div class="cathead"><span>Comerciante / Industrial</span><span class="catcount">60</span></div><div class="catbar"><div class="catfill" style="width:28%"></div></div></div>
+          <div class="catrow"><div class="cathead"><span>Aserradero</span><span class="catcount">54</span></div><div class="catbar"><div class="catfill" style="width:25%"></div></div></div>
+          <div class="tiny" style="margin-top:15px">Base demostrativa: 494 guías activas.</div>
+        </div></section>
+      </div>
+      <div class="row bottom">
+        <section class="panel map"><div class="panelhead"><div class="paneltitle">Mapa de departamentos</div><div class="panelsub">Volumen y liquidación declarada por departamento de Santiago del Estero.</div></div><div class="mapbody">
+          <div class="mapwrap"><svg class="province" viewBox="0 0 250 300" aria-label="Mapa esquemático de Santiago del Estero"><path d="M78 10 L184 13 L205 42 L197 72 L217 98 L208 129 L227 162 L211 190 L222 228 L199 284 L142 290 L104 267 L68 274 L43 244 L49 212 L27 182 L39 151 L23 120 L41 93 L34 59 L58 37 Z" fill="#d9ede4" stroke="#4b8f73" stroke-width="3"/><path d="M58 37 L115 58 L184 13 M41 93 L112 104 L197 72 M39 151 L108 154 L208 129 M49 212 L119 207 L211 190 M68 274 L135 244 L199 284 M112 104 L108 154 L119 207 L135 244" fill="none" stroke="#a8c9ba" stroke-width="2"/><circle cx="103" cy="121" r="10" fill="#176b4d"/><text x="103" y="125" fill="white" font-size="10" text-anchor="middle">1</text><circle cx="143" cy="92" r="10" fill="#176b4d"/><text x="143" y="96" fill="white" font-size="10" text-anchor="middle">2</text><circle cx="90" cy="178" r="10" fill="#176b4d"/><text x="90" y="182" fill="white" font-size="10" text-anchor="middle">3</text><circle cx="153" cy="190" r="10" fill="#176b4d"/><text x="153" y="194" fill="white" font-size="10" text-anchor="middle">4</text><circle cx="118" cy="235" r="10" fill="#176b4d"/><text x="118" y="239" fill="white" font-size="10" text-anchor="middle">5</text></svg></div>
+          <div class="deptlist"><div class="depttitle">Dptos. mayor movimiento</div>
+            <div class="deptrow"><div class="deptname"><span>1 · Atamisqui</span><span>987 TN</span></div><div class="depttrack"><div class="deptfill" style="width:100%"></div></div></div>
+            <div class="deptrow"><div class="deptname"><span>2 · Banda</span><span>946 TN</span></div><div class="depttrack"><div class="deptfill" style="width:96%"></div></div></div>
+            <div class="deptrow"><div class="deptname"><span>3 · Jiménez</span><span>914 TN</span></div><div class="depttrack"><div class="deptfill" style="width:93%"></div></div></div>
+            <div class="deptrow"><div class="deptname"><span>4 · Juan F. Ibarra</span><span>867 TN</span></div><div class="depttrack"><div class="deptfill" style="width:88%"></div></div></div>
+            <div class="deptrow"><div class="deptname"><span>5 · Pellegrini</span><span>826 TN</span></div><div class="depttrack"><div class="deptfill" style="width:84%"></div></div></div>
+          </div></div></section>
+        <section class="panel recaud"><div class="panelhead"><div class="paneltitle">Recaudación por concepto</div><div class="panelsub">Liquidación demostrativa acumulada.</div></div><div class="panelbody">
+          <div class="recarow"><div class="recahead"><span>OSPIF</span><span class="recaval">$ 27,90 M</span></div><div class="recatrack"><div class="recafill ospif" style="width:100%"></div></div></div>
+          <div class="recarow"><div class="recahead"><span>FOSIF</span><span class="recaval">$ 8,72 M</span></div><div class="recatrack"><div class="recafill fosif" style="width:31%"></div></div></div>
+          <div class="recarow"><div class="recahead"><span>DGByF</span><span class="recaval">$ 7,57 M</span></div><div class="recatrack"><div class="recafill dgbyf" style="width:27%"></div></div></div>
+          <div class="recarow"><div class="recahead"><span>APIF</span><span class="recaval">$ 2,80 M</span></div><div class="recatrack"><div class="recafill apif" style="width:10%"></div></div></div>
+          <div class="totalbox"><div class="t1">TOTAL LIQUIDADO</div><div id="total" class="t2">$ 46.981.375,63</div></div>
+        </div></section>
+        <section class="panel evol"><div class="panelhead"><div class="paneltitle">Evolución mensual</div><div class="panelsub">Volumen movilizado durante 2026.</div></div><div class="panelbody">
+          <div class="chart"><svg viewBox="0 0 390 165" preserveAspectRatio="none"><polyline points="0,132 35,118 70,125 106,94 142,101 177,77 213,84 248,55 284,69 319,38 355,46 390,22" fill="none" stroke="#237b59" stroke-width="4"/><polyline points="0,165 0,132 35,118 70,125 106,94 142,101 177,77 213,84 248,55 284,69 319,38 355,46 390,22 390,165" fill="#e3f2eb" stroke="none"/><polyline points="0,132 35,118 70,125 106,94 142,101 177,77 213,84 248,55 284,69 319,38 355,46 390,22" fill="none" stroke="#237b59" stroke-width="4"/></svg></div>
+          <div class="months"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+          <div class="summary"><div class="sumrow"><span class="sumlabel">Guías verificadas</span><span class="sumval">96,8% <span class="badge">ÓPTIMO</span></span></div><div class="sumrow"><span class="sumlabel">Controles fronterizos</span><span class="sumval">318</span></div><div class="sumrow"><span class="sumlabel">Productores activos</span><span class="sumval">77</span></div></div>
+        </div></section>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+ var stage=document.getElementById('stage');
+ function fit(){var sx=window.innerWidth/1920,sy=window.innerHeight/1080,s=Math.min(sx,sy);stage.style.transform='scale('+s+')';stage.style.left=((window.innerWidth-1920*s)/2)+'px';stage.style.top=((window.innerHeight-1080*s)/2)+'px';}
+ window.addEventListener('resize',fit);fit();
+ var sets={
+  anual:['494','492','$ 46,98 M','14.760,38 TN','2','$ 46.981.375,63'],
+  '90':['138','136','$ 13,42 M','4.186,70 TN','1','$ 13.421.908,20'],
+  '30':['47','46','$ 4,81 M','1.394,20 TN','0','$ 4.812.640,10']
+ };
+ document.getElementById('apply').onclick=function(){var v=document.getElementById('period').value,d=sets[v]||sets.anual;for(var i=1;i<=5;i++){document.getElementById('k'+i).innerHTML=d[i-1];}document.getElementById('total').innerHTML=d[5];document.getElementById('updated').innerHTML='Vista actualizada · datos demostrativos offline';};
+})();
+</script>
+</body></html>
