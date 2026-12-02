@@ -8,8 +8,8 @@ android {
         applicationId 'ar.com.imaginar.sigebo'
         minSdk 21
         targetSdk 25
-        versionCode 102
-        versionName '1.2'
+        versionCode 200
+        versionName '2.0-offline'
     }
 
     buildTypes {
