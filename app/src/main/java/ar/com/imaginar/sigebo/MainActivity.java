@@ -3,20 +3,13 @@ package ar.com.imaginar.sigebo;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Color;
-import android.net.Uri;
-import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
-import android.content.res.Configuration;
-import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
-import android.webkit.CookieManager;
-import android.webkit.JavascriptInterface;
-import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -28,8 +21,6 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity {
 
-    private static final String START_URL = "https://guiabosques.imaginar.com.ar/login";
-
     private FrameLayout root;
     private WebView webView;
 
@@ -37,27 +28,25 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        forceDesktopDensity();
-
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.rgb(10, 22, 17));
+        root.setBackgroundColor(Color.rgb(244, 246, 245));
         setContentView(root);
 
         try {
             createWebView();
         } catch (Throwable t) {
-            showNativeError("No se pudo iniciar SIGEBO", t);
+            showNativeError("No se pudo iniciar SIGEBO Offline", t);
         }
 
         immersive();
     }
 
-    @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
+    @SuppressLint("SetJavaScriptEnabled")
     private void createWebView() {
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.rgb(10, 22, 17));
+        webView.setBackgroundColor(Color.rgb(244, 246, 245));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
@@ -70,39 +59,23 @@ public class MainActivity extends Activity {
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setDatabaseEnabled(true);
-        settings.setAllowFileAccess(false);
+        settings.setDomStorageEnabled(false);
+        settings.setDatabaseEnabled(false);
+        settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(false);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        // Forzar comportamiento de navegador de escritorio.
-        settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(false);
+        settings.setLoadWithOverviewMode(false);
         settings.setTextZoom(100);
-        settings.setLayoutAlgorithm(WebSettings.LayoutAlgorithm.NORMAL);
-        webView.setInitialScale(100);
-        settings.setUserAgentString(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
-                "AppleWebKit/537.36 (KHTML, like Gecko) " +
-                "Chrome/60.0.3112.116 Safari/537.36"
-        );
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
 
         if (Build.VERSION.SDK_INT >= 17) {
             settings.setMediaPlaybackRequiresUserGesture(false);
         }
-
-        CookieManager cookies = CookieManager.getInstance();
-        cookies.setAcceptCookie(true);
-        if (Build.VERSION.SDK_INT >= 21) {
-            cookies.setAcceptThirdPartyCookies(webView, true);
-        }
-
-        webView.addJavascriptInterface(new RetryBridge(), "SIGEBOAndroid");
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -112,30 +85,10 @@ public class MainActivity extends Activity {
         });
 
         webView.setWebViewClient(new WebViewClient() {
-
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                if (Build.VERSION.SDK_INT >= 21 && request != null) {
-                    Uri uri = request.getUrl();
-                    if (uri == null) return true;
-                    String scheme = uri.getScheme();
-                    return !("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme));
-                }
-                return false;
-            }
-
-            @SuppressWarnings("deprecation")
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                if (url == null) return true;
-                return !(url.startsWith("https://") || url.startsWith("http://"));
-            }
-
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (Build.VERSION.SDK_INT >= 23 && request != null && request.isForMainFrame()) {
-                    String description = error == null ? "No se pudo conectar." : String.valueOf(error.getDescription());
-                    showConnectionError(description);
+                    showLocalError("No se pudo cargar el dashboard local.");
                 }
             }
 
@@ -143,25 +96,13 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
                 if (Build.VERSION.SDK_INT < 23) {
-                    showConnectionError(description == null ? "No se pudo conectar." : description);
+                    showLocalError("No se pudo cargar el dashboard local.");
                 }
-            }
-
-            @Override
-            public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                if (handler != null) handler.cancel();
-                showConnectionError("No se pudo validar la conexión segura con SIGEBO.");
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-
-                forceDesktopViewport(view);
-
-                if (Build.VERSION.SDK_INT >= 21) {
-                    CookieManager.getInstance().flush();
-                }
                 immersive();
             }
         });
@@ -174,106 +115,20 @@ public class MainActivity extends Activity {
                 )
         );
 
-        loadSigebo();
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
-    private void loadSigebo() {
-        if (webView != null) {
-            webView.loadUrl(START_URL);
-        }
-    }
-
-    @SuppressWarnings("deprecation")
-    private void forceDesktopDensity() {
-        try {
-            DisplayMetrics realMetrics = new DisplayMetrics();
-            getWindowManager().getDefaultDisplay().getRealMetrics(realMetrics);
-
-            int physicalWidth = Math.max(realMetrics.widthPixels, realMetrics.heightPixels);
-            int physicalHeight = Math.min(realMetrics.widthPixels, realMetrics.heightPixels);
-
-            DisplayMetrics metrics = getResources().getDisplayMetrics();
-            metrics.density = 1.0f;
-            metrics.scaledDensity = 1.0f;
-            metrics.densityDpi = DisplayMetrics.DENSITY_MEDIUM;
-
-            Configuration configuration = new Configuration(getResources().getConfiguration());
-            configuration.densityDpi = DisplayMetrics.DENSITY_MEDIUM;
-            configuration.screenWidthDp = physicalWidth;
-            configuration.screenHeightDp = physicalHeight;
-            configuration.smallestScreenWidthDp = physicalHeight;
-
-            getResources().updateConfiguration(configuration, metrics);
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private void forceDesktopViewport(WebView view) {
-        if (view == null) return;
-
-        String js =
-                "(function(){" +
-                "try{" +
-                "var targetWidth=1440;" +
-                "var currentWidth=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0,1);" +
-                "var scale=Math.min(1,currentWidth/targetWidth);" +
-                "var meta=document.querySelector('meta[name=viewport]');" +
-                "if(!meta){meta=document.createElement('meta');meta.name='viewport';document.head.appendChild(meta);}" +
-                "meta.setAttribute('content','width='+targetWidth+', initial-scale='+scale+', maximum-scale='+scale+', user-scalable=no');" +
-                "document.documentElement.style.minWidth=targetWidth+'px';" +
-                "if(document.body){document.body.style.minWidth=targetWidth+'px';}" +
-                "}catch(e){}" +
-                "})();";
-
-        if (Build.VERSION.SDK_INT >= 19) {
-            view.evaluateJavascript(js, null);
-        } else {
-            view.loadUrl("javascript:" + js);
-        }
-    }
-
-    private void showConnectionError(String detail) {
+    private void showLocalError(String message) {
         if (webView == null) return;
 
-        String safe = detail == null ? "Sin conexión." :
-                detail.replace("&", "&amp;")
-                      .replace("<", "&lt;")
-                      .replace(">", "&gt;");
-
         String html =
-                "<!doctype html><html><head>" +
-                "<meta name='viewport' content='width=device-width,initial-scale=1'>" +
-                "<style>" +
-                "html,body{margin:0;width:100%;height:100%;background:#0c261c;color:#fff;font-family:Arial,sans-serif}" +
-                ".box{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;box-sizing:border-box}" +
-                ".card{max-width:720px}" +
-                "h1{font-size:42px;margin:0 0 18px}p{font-size:22px;line-height:1.45;color:#d9e8e1}" +
-                "button{margin-top:22px;border:0;border-radius:14px;padding:18px 34px;font-size:22px;font-weight:bold;background:#20a96b;color:white}" +
-                "</style></head><body><div class='box'><div class='card'>" +
-                "<h1>SIGEBO</h1>" +
-                "<p>No fue posible cargar el sistema.</p>" +
-                "<p>" + safe + "</p>" +
-                "<button onclick='SIGEBOAndroid.retry()'>REINTENTAR</button>" +
-                "</div></div></body></html>";
+                "<!doctype html><html><body style='margin:0;background:#0d2e22;color:white;" +
+                "font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;" +
+                "height:100vh;text-align:center'><div><h2>SIGEBO Offline</h2><p>" +
+                message +
+                "</p></div></body></html>";
 
-        webView.loadDataWithBaseURL(
-                "https://guiabosques.imaginar.com.ar/",
-                html,
-                "text/html",
-                "UTF-8",
-                null
-        );
-    }
-
-    private class RetryBridge {
-        @JavascriptInterface
-        public void retry() {
-            runOnUiThread(new Runnable() {
-                @Override public void run() {
-                    loadSigebo();
-                }
-            });
-        }
+        webView.loadData(html, "text/html", "UTF-8");
     }
 
     private void showNativeError(String title, Throwable t) {
@@ -329,20 +184,13 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        if (Build.VERSION.SDK_INT >= 21) {
-            CookieManager.getInstance().flush();
-        }
         if (webView != null) webView.onPause();
         super.onPause();
     }
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            immersive();
-        }
+        immersive();
     }
 
     @Override
